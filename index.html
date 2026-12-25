@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Music Hub</title>
+<meta name="description" content="Eigene Audiodateien und Favoriten von Spotify, SoundCloud und YouTube an einem Ort.">
+<meta name="theme-color" content="#0e0e10">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Music Hub">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#0e0e10; --card:#1a1a1d; --raised:#28282c; --line:#303035;
+  --text:#f5f5f3; --muted:#a3a3a8; --accent:#ffd35c; --on-accent:#1b1500; --bad:#ff8a80;
+  --spotify:#1ed760; --soundcloud:#ff7a33; --youtube:#ff5a52; --local:var(--accent);
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
+  --nav:56px; --mini:0px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);
+  font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:calc(var(--nav) + var(--mini) + var(--sb) + 24px)}
+body.has-mini{--mini:68px}
+button,input,a{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;padding:0;cursor:pointer}
+a{text-decoration:none}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg.i{width:24px;height:24px;flex:none;fill:currentColor;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Deckt den Bereich unter Dynamic Island / Notch beim Scrollen ab */
+.topcover{position:fixed;inset:0 0 auto;height:var(--st);background:var(--bg);z-index:20}
+main{max-width:640px;margin:0 auto;padding:calc(var(--st) + 20px) calc(16px + var(--sr)) 0 calc(16px + var(--sl))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:16px}
+h1{font-size:32px;line-height:1.15;font-weight:750;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.25;font-weight:680;letter-spacing:-.01em;margin:28px 0 10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;
+  border-radius:12px;background:var(--raised);font-weight:600;font-size:16px;text-align:center}
+.btn:active,.ib:active,.row-main:active{opacity:.55}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.wide{width:100%;min-height:50px}
+.btn.bad{color:var(--bad)}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+.ib.on{color:var(--accent)}
+
+.art{width:48px;height:48px;flex:none;border-radius:9px;background:var(--raised);display:grid;place-items:center;overflow:hidden;color:var(--muted)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{min-width:0;flex:1;text-align:left}
+.t,.s{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t{font-weight:600}
+.s{color:var(--muted);font-size:14px}
+
+/* Player */
+.player{background:var(--card);border-radius:22px;padding:16px}
+.now{display:flex;align-items:center;gap:14px}
+.now .art{width:84px;height:84px;border-radius:14px}
+.now .art svg{width:36px;height:36px}
+.now .t{font-size:20px;letter-spacing:-.01em}
+.now .s{font-size:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;display:block;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),#45454b var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) var(--p),#45454b var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:0}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:0}
+input[type=range]:disabled{opacity:.4}
+.times{display:flex;justify-content:space-between;margin-top:-8px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;justify-content:center;align-items:center;gap:28px;margin:6px 0 4px}
+.ctl button{width:56px;height:56px;display:grid;place-items:center;border-radius:50%}
+.ctl button:active{opacity:.55}
+.ctl svg{width:32px;height:32px}
+.ctl .pp{width:68px;height:68px;background:var(--text);color:var(--bg)}
+.vol{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.note{color:var(--muted);font-size:14px;line-height:1.45}
+
+/* Listen */
+ul{list-style:none;margin:0;padding:0}
+.tracks li{display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:68px}
+.tracks li:last-child{border:0}
+.row-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:10px 0}
+.tracks .cur .t{color:var(--accent)}
+.empty{padding:32px 16px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:18px;margin-bottom:4px}
+
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:12px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.field{width:100%;min-height:46px;border:1px solid transparent;border-radius:12px;background:var(--card);padding:10px 14px;font-size:17px;-webkit-appearance:none;appearance:none}
+.field::placeholder{color:#8c8c92}
+.field:focus{outline:0;border-color:var(--accent)}
+.search .field{padding-left:40px}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:12px calc(-16px - var(--sr)) 14px calc(-16px - var(--sl));padding:2px calc(16px + var(--sr)) 2px calc(16px + var(--sl));scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{min-height:44px;min-width:44px;padding:0 16px;border-radius:22px;background:var(--card);font-weight:600;font-size:15px;white-space:nowrap;flex:none}
+.pill[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.favs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fav{background:var(--card);border-radius:16px;padding:12px}
+.fav .top{display:flex;align-items:center;gap:12px}
+.fav .acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+.fav .btn{padding:8px 6px;font-size:15px}
+.art[data-s=spotify]{color:var(--spotify)}
+.art[data-s=soundcloud]{color:var(--soundcloud)}
+.art[data-s=youtube]{color:var(--youtube)}
+.art[data-s=local]{color:var(--local)}
+
+/* Formular */
+form{display:grid;gap:18px}
+.lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.urlrow{display:flex;gap:8px}
+.urlrow .field{flex:1;min-width:0}
+.status{margin-top:8px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.status.ok b{color:var(--spotify)}
+.status.err{color:var(--bad)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:12px;padding:3px}
+.seg label{position:relative;min-height:44px;display:grid;place-items:center;border-radius:10px;font-weight:600;font-size:15px}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.seg label:has(:checked){background:var(--raised);color:var(--accent)}
+.seg label:has(:focus-visible){outline:3px solid var(--accent)}
+
+/* Einstellungen */
+.group{background:var(--card);border-radius:16px;overflow:hidden}
+.set{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:56px;padding:10px 16px;text-align:left}
+.set+.set{border-top:1px solid var(--line)}
+button.set:active{background:var(--raised)}
+.set small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
+.set input{-webkit-appearance:none;appearance:none;width:52px;height:32px;margin:0;border-radius:16px;background:#4a4a50;flex:none;position:relative;transition:background .15s}
+.set input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .15s}
+.set input:checked{background:var(--accent)}
+.set input:checked::after{transform:translateX(20px)}
+
+/* Mini-Player + Navigation */
+.mini{position:fixed;z-index:15;left:calc(8px + var(--sl));right:calc(8px + var(--sr));bottom:calc(var(--nav) + var(--sb) + 8px);
+  max-width:624px;margin:0 auto;height:60px;background:var(--raised);border-radius:14px;display:flex;align-items:center;padding:0 6px 0 8px;box-shadow:0 6px 24px #0008}
+.mini .row-main{padding:0;height:60px}
+.mini .art{width:44px;height:44px}
+.mini .ib{color:var(--text)}
+nav{position:fixed;z-index:16;inset:auto 0 0;background:#141416;border-top:1px solid var(--line);padding:0 var(--sr) var(--sb) var(--sl)}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:11px;font-weight:600}
+nav button[aria-current]{color:var(--accent)}
+nav button:focus-visible{outline-offset:-3px}
+
+/* Sheet + Toast */
+dialog{border:0;color:var(--text);background:var(--card);width:100%;max-width:560px;margin:auto auto 0;border-radius:22px 22px 0 0;
+  padding:12px calc(16px + var(--sr)) calc(20px + var(--sb)) calc(16px + var(--sl));max-height:calc(100dvh - var(--st) - 12px);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#000a}
+dialog[open]{animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.frame{border-radius:14px;overflow:hidden;background:#000}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+dialog .note{margin:12px 0 14px}
+.menu{display:grid;gap:8px}
+#toast{position:fixed;z-index:30;left:calc(12px + var(--sl));right:calc(12px + var(--sr));bottom:calc(var(--nav) + var(--mini) + var(--sb) + 12px);
+  max-width:480px;margin:0 auto;background:var(--text);color:#17171a;border-radius:14px;padding:4px 6px 4px 16px;min-height:52px;display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.35;box-shadow:0 6px 24px #0008}
+#toast{pointer-events:none}
+#toast .act{pointer-events:auto}
+#toast span{flex:1;padding:8px 0}
+#toast .act{min-height:44px;padding:0 12px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 4.5 20 2v13.2A3.4 3.4 0 1 1 18 12V6.6L11 8.2v9.5A3.4 3.4 0 1 1 9 14.500z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.200 6.700.9-4.900 4.700 1.200 6.700L12 17.700 6.100 21l1.200-6.700L2.400 9.600l6.700-.9z"/></symbol>
+  <symbol id="i-staro" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.500 2.600 5.600 6 .8-4.400 4.200 1.100 6L12 17.200 6.700 20.100l1.100-6L3.400 9.900l6-.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M10.800 4h2.400v6.800H20v2.400h-6.800V20h-2.400v-6.800H4v-2.400h6.800z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h7.300a3 3 0 0 1 5.400 0H20v2h-3.300a3 3 0 0 1-5.400 0H4zm0 10h3.300a3 3 0 0 1 5.400 0H20v2h-7.300a3 3 0 0 1-5.400 0H4z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.200v15.600c0 .8.900 1.300 1.600.8l11.600-7.800a1 1 0 0 0 0-1.600L8.600 3.400C7.900 2.900 7 3.400 7 4.200z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.500" y="4" width="4.500" height="16" rx="1.200"/><rect x="14" y="4" width="4.500" height="16" rx="1.200"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M2 6.300v11.400c0 .8.900 1.200 1.500.8l8-5.700v4.900c0 .8.900 1.200 1.500.8l8.100-5.800a.9.900 0 0 0 0-1.400L13 5.500c-.600-.400-1.500 0-1.500.8v4.900l-8-5.700C2.900 5.100 2 5.500 2 6.300z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><use href="#i-next" transform="matrix(-1 0 0 1 24 0)"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.500v-15L7 9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.500 8.500a5 5 0 0 1 0 7M18 5.500a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" d="M4 6.500h16M9 6V4h6v2M6 6.500l1 13.500h10l1-13.500M10 10.500v6M14 10.500v6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zm5 11.500L20.500 20.500"/></symbol>
+  <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.500"/><path fill="none" stroke="#1a1a1d" stroke-linecap="round" stroke-width="2" d="M6.500 8.900c3.800-1 7.800-.6 11 1.200"/><path fill="none" stroke="#1a1a1d" stroke-linecap="round" stroke-width="1.700" d="M7 12.400c3.200-.8 6.400-.4 9.200 1.100"/><path fill="none" stroke="#1a1a1d" stroke-linecap="round" stroke-width="1.400" d="M7.500 15.600c2.600-.6 5-.3 7.300.9"/></symbol>
+  <symbol id="i-soundcloud" viewBox="0 0 24 24"><path d="M12 6.300a6 6 0 0 1 7.200 4.800A3.700 3.700 0 1 1 19.700 18H12z"/><path fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" d="M9.700 7.500v10M7.200 9.500v8M4.700 11v6.500M2.200 12.700v3.600"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="1.500" y="4.500" width="21" height="15" rx="4.500"/><path fill="#1a1a1d" d="m10 8.500 6 3.500-6 3.500z"/></symbol>
+</svg>
+
+<div class="topcover"></div>
+<audio id="audio" preload="auto" playsinline></audio>
+
+<main>
+  <section id="tab-local" aria-labelledby="h-local">
+    <div class="head"><h1 id="h-local">Lokal</h1>
+      <button class="btn pri" id="pick"><svg class="i"><use href="#i-plus"/></svg>Dateien</button></div>
+    <input type="file" id="files" multiple hidden accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.flac">
+    <div class="player">
+      <div class="now"><span class="art" id="p-art"></span>
+        <div class="txt"><span class="t" id="p-title">Kein Titel gewählt</span><span class="s" id="p-artist">Tippe oben auf „Dateien“</span></div></div>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position" disabled>
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <div class="ctl">
+        <button id="b-prev" aria-label="Vorheriger Titel"><svg class="i"><use href="#i-prev"/></svg></button>
+        <button id="b-play" class="pp" aria-label="Abspielen"><svg class="i"><use href="#i-play"/></svg></button>
+        <button id="b-next" aria-label="Nächster Titel"><svg class="i"><use href="#i-next"/></svg></button>
+      </div>
+      <div class="vol" id="volrow"><svg class="i"><use href="#i-vol"/></svg><input type="range" id="vol" min="0" max="100" value="100" aria-label="Lautstärke"></div>
+      <p class="note" id="volnote" hidden>Die Lautstärke regelst du auf dem iPhone mit den Seitentasten.</p>
+    </div>
+    <h2>Deine Titel</h2>
+    <ul class="tracks" id="tracks"></ul>
+  </section>
+
+  <section id="tab-favs" aria-labelledby="h-favs" hidden>
+    <div class="head"><h1 id="h-favs">Favoriten</h1></div>
+    <div class="search"><svg class="i"><use href="#i-find"/></svg>
+      <input class="field" id="q" type="search" placeholder="Titel, Künstler oder Notiz" aria-label="Favoriten durchsuchen" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
+    <div class="pills" id="pills" role="group" aria-label="Nach Quelle filtern"></div>
+    <ul class="favs" id="favs"></ul>
+  </section>
+
+  <section id="tab-add" aria-labelledby="h-add" hidden>
+    <div class="head"><h1 id="h-add">Hinzufügen</h1></div>
+    <form id="form" novalidate>
+      <div><label class="lab" for="f-url">Link</label>
+        <div class="urlrow"><input class="field" id="f-url" inputmode="url" placeholder="https://open.spotify.com/track/…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="f-status">
+          <button type="button" class="btn" id="paste">Einfügen</button></div>
+        <p class="status" id="f-status" aria-live="polite"></p></div>
+      <fieldset><legend class="lab">Quelle</legend><div class="seg">
+        <label><input type="radio" name="src" value="spotify" checked>Spotify</label>
+        <label><input type="radio" name="src" value="soundcloud">SoundCloud</label>
+        <label><input type="radio" name="src" value="youtube">YouTube</label></div></fieldset>
+      <div><label class="lab" for="f-title">Titel</label><input class="field" id="f-title" maxlength="200" autocomplete="off" aria-describedby="f-terr"><p class="status err" id="f-terr" aria-live="polite"></p></div>
+      <div><label class="lab" for="f-artist">Künstler oder Notiz (optional)</label><input class="field" id="f-artist" maxlength="200" autocomplete="off"></div>
+      <button class="btn pri wide" id="f-save">Zu Favoriten hinzufügen</button>
+      <button type="button" class="btn wide" id="f-cancel" hidden>Bearbeiten abbrechen</button>
+    </form>
+  </section>
+
+  <section id="tab-settings" aria-labelledby="h-settings" hidden>
+    <div class="head"><h1 id="h-settings">Einstellungen</h1></div>
+    <div class="group">
+      <label class="set"><span>Automatisch weiter<small>Nach jedem lokalen Titel den nächsten starten</small></span><input type="checkbox" role="switch" data-set="autoNext"></label>
+      <label class="set"><span>Liste wiederholen<small>Nach dem letzten Titel von vorn beginnen</small></span><input type="checkbox" role="switch" data-set="repeat"></label>
+      <label class="set"><span>App-Links verwenden<small>Spotify und YouTube direkt starten. Aus: normale Web-Links</small></span><input type="checkbox" role="switch" data-set="deepLinks"></label>
+    </div>
+    <h2>Backup</h2>
+    <div class="group">
+      <button class="set" id="export"><span>Favoriten exportieren<small>Speichert Favoriten und Einstellungen als JSON</small></span></button>
+      <button class="set" id="import"><span>Backup importieren<small>Ergänzt deine Favoriten, ohne etwas zu löschen</small></span></button>
+    </div>
+    <input type="file" id="importfile" accept=".json,application/json" hidden>
+    <p class="note" style="margin:10px 16px 0">Audiodateien sind nicht im Backup. Füge sie auf einem neuen Gerät erneut hinzu, dann werden lokale Favoriten wieder verknüpft.</p>
+    <h2>Beispiele</h2>
+    <div class="group"><button class="set" id="reset"><span>Beispieldaten zurücksetzen<small>Stellt die Beispiele wieder her. Eigene Einträge bleiben.</small></span></button></div>
+    <p class="note" id="usage" style="margin:20px 16px 0"></p>
+  </section>
+</main>
+
+<div class="mini" id="mini" hidden>
+  <button class="row-main" id="m-open" aria-label="Player öffnen"><span class="art" id="m-art"></span><span class="txt"><span class="t" id="m-title"></span><span class="s" id="m-artist"></span></span></button>
+  <button class="ib" id="m-play" aria-label="Abspielen"><svg class="i"><use href="#i-play"/></svg></button>
+  <button class="ib" id="m-next" aria-label="Nächster Titel"><svg class="i"><use href="#i-next"/></svg></button>
+</div>
+<nav aria-label="Hauptnavigation"><div>
+  <button data-tab="local"><svg class="i"><use href="#i-note"/></svg>Lokal</button>
+  <button data-tab="favs"><svg class="i"><use href="#i-star"/></svg>Favoriten</button>
+  <button data-tab="add"><svg class="i"><use href="#i-plus"/></svg>Hinzufügen</button>
+  <button data-tab="settings"><svg class="i"><use href="#i-gear"/></svg>Einstellungen</button>
+</div></nav>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* ---------- Helfer ---------- */
+const $ = id => document.getElementById(id);
+const NAMES = {spotify:'Spotify', soundcloud:'SoundCloud', youtube:'YouTube', local:'Lokal'};
+// Baut DOM-Knoten. Nutzertexte landen immer als Text im DOM, nie als HTML.
+function h(tag, props = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)){
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+}
+function icon(name){
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), u = document.createElementNS(ns, 'use');
+  s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + name); s.append(u);
+  return s;
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmt = s => { if (!isFinite(s)) return '0:00'; s = Math.floor(s);
+  const m = Math.floor(s / 60), x = String(s % 60).padStart(2, '0');
+  return m < 60 ? `${m}:${x}` : `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${x}`; };
+
+let toastTimer;
+function toast(msg, action, ms = action ? 7000 : 3500){
+  const t = $('toast'); clearTimeout(toastTimer);
+  t.replaceChildren(h('span', {}, msg));
+  if (action) t.append(action.href
+    ? h('a', {class:'act', href:action.href, target:'_blank', rel:'noopener', onclick:() => setTimeout(() => t.hidden = true)}, action.label)
+    : h('button', {class:'act', onclick:() => { t.hidden = true; action.run(); }}, action.label));
+  t.hidden = false; toastTimer = setTimeout(() => t.hidden = true, ms);
+}
+
+/* ---------- Links erkennen: URL -> Embed, Web-Link, Deep-Link ---------- */
+function parseLink(raw){
+  raw = String(raw || '').trim();
+  const uri = raw.match(/^spotify:(track|album|playlist|artist|episode|show):([A-Za-z0-9]{22})$/);
+  if (uri) return spotify(uri[1], uri[2]);
+  // Beim Teilen kopierter Text enthält oft Titel + Link: nur den Link nehmen
+  const found = raw.match(/https?:\/\/\S+/i);
+  if (found) raw = found[0]; else if (/^[\w.-]+\.[a-z]{2,}\//i.test(raw)) raw = 'https://' + raw;
+  let u; try { u = new URL(raw); } catch { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./, ''), seg = u.pathname.split('/').filter(Boolean);
+
+  if (host === 'open.spotify.com'){
+    const m = u.pathname.match(/\/(track|album|playlist|artist|episode|show)\/([A-Za-z0-9]{22})(?:\/|$)/);
+    return m && spotify(m[1], m[2]);
+  }
+  if ((host === 'spotify.link' || host === 'spoti.fi') && seg[0])
+    return {source:'spotify', kind:'Kurzlink', web:`https://${host}/${seg.join('/')}`, embed:null, deep:null, short:true};
+
+  if (host === 'on.soundcloud.com' && seg[0])
+    return {source:'soundcloud', kind:'Kurzlink', web:'https://on.soundcloud.com/' + seg[0], embed:null, deep:null, short:true};
+  if (host === 'soundcloud.com' && seg[0] && !['discover','stream','search','you','upload','pages','settings','charts'].includes(seg[0])){
+    const set = seg[1] === 'sets' && seg[2], profile = seg.length === 1 || ['tracks','sets','albums','likes','reposts','popular-tracks'].includes(seg[1]) && !set;
+    const web = 'https://soundcloud.com/' + seg.join('/');
+    // SoundCloud dokumentiert kein URL-Schema für Slugs. Der https-Link öffnet als Universal Link die App.
+    return {source:'soundcloud', kind:set ? 'Playlist' : profile ? 'Profil' : 'Titel', web, embed:scEmbed(web), deep:null, height:set || profile ? 380 : 166};
+  }
+
+  const music = host === 'music.youtube.com';
+  if (host === 'youtube.com' || host === 'youtube-nocookie.com' || host === 'youtu.be' || music){
+    let v = host === 'youtu.be' ? seg[0] : ['shorts','live','embed','v'].includes(seg[0]) ? seg[1] : u.searchParams.get('v');
+    let list = u.searchParams.get('list');
+    if (!/^[\w-]{11}$/.test(v || '')) v = null;
+    if (!/^[\w-]{10,}$/.test(list || '') || v && /^RD/.test(list)) list = null; // automatische Mixe weglassen
+    if (!v && !list) return null;
+    const path = v ? `watch?v=${v}${list ? '&list=' + list : ''}` : `playlist?list=${list}`;
+    return {source:'youtube', kind:v ? 'Video' : 'Playlist',
+      web:`https://${music ? 'music' : 'www'}.youtube.com/${path}`,
+      embed:`https://www.youtube-nocookie.com/embed/${v || 'videoseries'}?playsinline=1&rel=0${list ? '&list=' + list : ''}`,
+      deep:music ? null : `youtube://www.youtube.com/${path}`};
+  }
+  return null;
+}
+function spotify(type, id){
+  const kind = {track:'Titel', album:'Album', playlist:'Playlist', artist:'Künstler', episode:'Folge', show:'Podcast'}[type];
+  return {source:'spotify', kind, web:`https://open.spotify.com/${type}/${id}`, embed:`https://open.spotify.com/embed/${type}/${id}`,
+    deep:`spotify:${type}:${id}`, height:type === 'track' || type === 'episode' ? 152 : 352};
+}
+const scEmbed = url => 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(url) + '&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&visual=false';
+// SoundCloud-Kurzlinks (Teilen in der iPhone-App) über die offizielle oEmbed-Schnittstelle auflösen
+async function resolveSoundCloud(url){
+  try {
+    const r = await fetch('https://soundcloud.com/oembed?format=json&url=' + encodeURIComponent(url), {signal:AbortSignal.timeout(6000)});
+    const doc = new DOMParser().parseFromString((await r.json()).html, 'text/html');
+    const api = new URL(doc.querySelector('iframe').src).searchParams.get('url');
+    const m = decodeURIComponent(api).match(/^https:\/\/api\.soundcloud\.com\/(tracks|playlists)\/(?:soundcloud:\w+:)?(\d+)/);
+    return m ? `${m[1]}/${m[2]}` : null;
+  } catch { return null; }
+}
+function linkOf(f){
+  const l = parseLink(f.url);
+  if (l && l.short && f.sc){ l.embed = scEmbed('https://api.soundcloud.com/' + f.sc); l.height = f.sc.startsWith('tracks') ? 166 : 380; }
+  return l;
+}
+
+/* ---------- Persistenter Zustand (localStorage) ---------- */
+const KEY = 'mobile-music-hub.v1';
+const DEFAULTS = {autoNext:true, repeat:false, deepLinks:true, volume:1};
+const SAMPLES = [
+  {id:'sample-1', title:'Blinding Lights', artist:'The Weeknd', url:'https://open.spotify.com/track/0VjIjW4GlUZAMYd2vXMi3b'},
+  {id:'sample-2', title:'Today’s Top Hits', artist:'Playlist von Spotify', url:'https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M'},
+  {id:'sample-3', title:'Flickermood', artist:'Forss', url:'https://soundcloud.com/forss/flickermood'},
+  {id:'sample-4', title:'Bohemian Rhapsody', artist:'Queen', url:'https://www.youtube.com/watch?v=fJ9rUzIMcZQ'},
+];
+// Prüft jeden Eintrag, auch aus importierten Dateien. Embed- und App-Links werden nie übernommen, sondern neu berechnet.
+function cleanFav(x){
+  if (!x || typeof x !== 'object') return null;
+  const str = v => typeof v === 'string' ? v.trim().slice(0, 200) : '';
+  const base = {id:str(x.id) || uid(), title:str(x.title) || 'Ohne Titel', artist:str(x.artist)};
+  if (x.source === 'local') return typeof x.localId === 'string' ? {...base, source:'local', localId:x.localId} : null;
+  const l = parseLink(x.url);
+  if (!l) return null;
+  const f = {...base, source:l.source, url:l.web};
+  if (l.short && /^(tracks|playlists)\/\d+$/.test(x.sc)) f.sc = x.sc;
+  return f;
+}
+function cleanSettings(s){
+  const o = {...DEFAULTS};
+  for (const k in o) if (s && typeof s[k] === typeof o[k]) o[k] = s[k];
+  o.volume = Math.min(1, Math.max(0, o.volume)) || 0;
+  return o;
+}
+const favKey = f => f.source === 'local' ? 'local:' + f.localId : f.url;
+let state;
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && Array.isArray(s.favorites)) state = {favorites:s.favorites.map(cleanFav).filter(Boolean), settings:cleanSettings(s.settings)};
+} catch {}
+state ||= {favorites:SAMPLES.map(cleanFav), settings:{...DEFAULTS}};
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch { toast('Speichern nicht möglich. Ist der private Modus aktiv?'); return false; }
+}
+
+/* ---------- Audiodateien in IndexedDB (zu groß für localStorage) ---------- */
+let dbp;
+const db = () => dbp ||= new Promise((ok, no) => {
+  const r = indexedDB.open('mobile-music-hub', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('meta', {keyPath:'id'}); r.result.createObjectStore('blobs'); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+async function tx(mode, fn){
+  const t = (await db()).transaction(['meta', 'blobs'], mode);
+  const req = fn(t.objectStore('meta'), t.objectStore('blobs'));
+  return new Promise((ok, no) => { t.oncomplete = () => ok(req && req.result); t.onerror = t.onabort = () => no(t.error); });
+}
+
+/* ---------- Tags lesen (MP3/ID3, FLAC, M4A) ---------- */
+const bytes = async (f, a, b) => new Uint8Array(await f.slice(a, b).arrayBuffer());
+const ascii = (b, a, z) => String.fromCharCode(...b.subarray(a, z));
+const u32 = (b, i) => ((b[i] << 24) | (b[i+1] << 16) | (b[i+2] << 8) | b[i+3]) >>> 0;
+const sync = (b, i) => (b[i] << 21) | (b[i+1] << 14) | (b[i+2] << 7) | b[i+3];
+const utf8 = b => new TextDecoder().decode(b);
+const MAXTAG = 16e6;
+async function readTags(file){
+  const b = await bytes(file, 0, 12);
+  if (ascii(b, 0, 3) === 'ID3') return id3(await bytes(file, 10, 10 + Math.min(sync(b, 6), MAXTAG)), b[3], b[5]);
+  if (ascii(b, 0, 4) === 'fLaC') return flac(file);
+  if (ascii(b, 4, 8) === 'ftyp') return m4a(file);
+  return {};
+}
+const unsync = b => { const o = new Uint8Array(b.length); let n = 0;
+  for (let i = 0; i < b.length; i++){ o[n++] = b[i]; if (b[i] === 255 && b[i+1] === 0) i++; } return o.subarray(0, n); };
+function id3(b, ver, flags){
+  if (flags & 128 && ver < 4) b = unsync(b);
+  const out = {}, v2 = ver === 2, hl = v2 ? 6 : 10; let p = 0;
+  if (flags & 64 && !v2) p = ver === 4 ? sync(b, 0) : u32(b, 0) + 4;
+  const text = d => { const e = d[0]; let s = d.subarray(1), enc = ['windows-1252', 'utf-16le', 'utf-16be', 'utf-8'][e] || 'utf-8';
+    if (e === 1 && s[0] === 254) enc = 'utf-16be';
+    return new TextDecoder(enc).decode(s).split('\0').map(x => x.trim()).filter(Boolean).join(', '); };
+  while (p + hl < b.length && b[p]){
+    const id = ascii(b, p, p + (v2 ? 3 : 4));
+    const size = v2 ? (b[p+3] << 16) | (b[p+4] << 8) | b[p+5] : ver === 4 ? sync(b, p + 4) : u32(b, p + 4);
+    let d = b.subarray(p + hl, p + hl + size);
+    if (ver === 4){ if (b[p+9] & 1) d = d.subarray(4); if (b[p+9] & 2) d = unsync(d); }
+    p += hl + size;
+    if (d.length < 2) continue;
+    if (id === 'TIT2' || id === 'TT2') out.title = text(d);
+    else if (id === 'TPE1' || id === 'TP1') out.artist = text(d);
+    else if (id === 'TALB' || id === 'TAL') out.album = text(d);
+    else if ((id === 'APIC' || id === 'PIC') && !out.cover){
+      let q = v2 ? 5 : d.indexOf(0, 1) + 2;
+      if (d[0] === 1 || d[0] === 2){ while (q < d.length && (d[q] || d[q+1])) q += 2; q += 2; } else q = d.indexOf(0, q) + 1;
+      out.cover = new Blob([d.subarray(q)]);
+    }
+  }
+  return out;
+}
+async function flac(file){
+  const out = {}; let p = 4;
+  for (let n = 0; n < 64; n++){
+    const x = await bytes(file, p, p + 4), len = (x[1] << 16) | (x[2] << 8) | x[3], type = x[0] & 127;
+    if (x.length < 4) break;
+    if (type === 4){
+      const d = await bytes(file, p + 4, p + 4 + len), v = new DataView(d.buffer); let q = 4 + v.getUint32(0, true), c = v.getUint32(q, true); q += 4;
+      while (c-- > 0){ const l = v.getUint32(q, true), s = utf8(d.subarray(q + 4, q + 4 + l)), i = s.indexOf('='), k = s.slice(0, i).toLowerCase(); q += 4 + l;
+        if (['title', 'artist', 'album'].includes(k) && !out[k]) out[k] = s.slice(i + 1).trim(); }
+    } else if (type === 6 && !out.cover){
+      const d = await bytes(file, p + 4, p + 4 + len); let q = 4; q += 4 + u32(d, q); q += 4 + u32(d, q) + 16;
+      out.cover = new Blob([d.subarray(q + 4, q + 4 + u32(d, q))]);
+    }
+    p += 4 + len; if (x[0] & 128) break;
+  }
+  return out;
+}
+async function m4a(file){
+  const out = {}; let a = 0, z = file.size;
+  for (const want of ['moov', 'udta', 'meta', 'ilst']){
+    let hit = false;
+    while (a + 8 <= z){
+      const x = await bytes(file, a, a + 16); let s = u32(x, 0), hd = 8;
+      if (s === 1){ s = u32(x, 8) * 2 ** 32 + u32(x, 12); hd = 16; } else if (s === 0) s = z - a;
+      if (s < 8) return out;
+      if (ascii(x, 4, 8) === want){ z = a + s; a += hd + (want === 'meta' ? 4 : 0); hit = true; break; }
+      a += s;
+    }
+    if (!hit) return out;
+  }
+  const d = await bytes(file, a, Math.min(z, a + MAXTAG));
+  for (let p = 0; p + 24 < d.length;){
+    const s = u32(d, p), k = ascii(d, p + 4, p + 8), body = d.subarray(p + 24, p + 8 + u32(d, p + 8));
+    if (s < 8) break;
+    if (k === '\xa9nam') out.title = utf8(body); else if (k === '\xa9ART') out.artist = utf8(body);
+    else if (k === '\xa9alb') out.album = utf8(body); else if (k === 'covr') out.cover = new Blob([body]);
+    p += s;
+  }
+  return out;
+}
+// Cover verkleinern: als Data-URL funktioniert es auch auf dem Sperrbildschirm
+async function shrink(blob){
+  const url = URL.createObjectURL(blob);
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const n = Math.min(512, img.naturalWidth, img.naturalHeight), m = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
+    c.width = c.height = n;
+    c.getContext('2d').drawImage(img, (img.naturalWidth - m) / 2, (img.naturalHeight - m) / 2, m, m, 0, 0, n, n);
+    return c.toDataURL('image/jpeg', .82);
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+
+/* ---------- Lokale Bibliothek ---------- */
+const MIME = {mp3:'audio/mpeg', wav:'audio/wav', m4a:'audio/mp4', aac:'audio/aac', ogg:'audio/ogg', oga:'audio/ogg', flac:'audio/flac'};
+const session = new Map(); // Dateien, die nicht dauerhaft gespeichert werden konnten
+let tracks = [], currentId = null;
+async function addFiles(list){
+  const files = [...list]; let added = 0, skipped = 0, temporary = 0;
+  if (!files.length) return;
+  toast(files.length === 1 ? 'Datei wird gelesen …' : `${files.length} Dateien werden gelesen …`, null, 60000);
+  for (const f of files){
+    const ext = f.name.split('.').pop().toLowerCase();
+    if (!MIME[ext]){ skipped++; continue; }
+    const id = f.name + '|' + f.size;
+    if (tracks.some(t => t.id === id)) continue;
+    let tags = {}; try { tags = await readTags(f); } catch {}
+    const name = f.name.replace(/\.[^.]+$/, ''), split = name.match(/^(.+?)\s+[-–]\s+(.+)$/);
+    const t = {id, title:tags.title || (split ? split[2] : name), artist:tags.artist || (split ? split[1] : ''), album:tags.album || '',
+      cover:tags.cover ? await shrink(tags.cover) : null, added:Date.now() + added / 1000};
+    const blob = f.slice(0, f.size, MIME[ext]);
+    try { await tx('readwrite', (m, b) => { m.put(t); b.put(blob, id); }); }
+    catch { session.set(id, blob); temporary++; }
+    tracks.push(t); added++; renderTracks();
+  }
+  if (added) navigator.storage?.persist?.().catch(() => {});
+  renderFavs(); prefetch(); usage();
+  toast(temporary ? 'Speicher nicht verfügbar: Die Titel bleiben nur bis zum Schließen der App.'
+    : [added === 1 ? '1 Titel hinzugefügt' : added ? added + ' Titel hinzugefügt' : 'Keine neuen Titel', skipped && `${skipped} nicht unterstützt`].filter(Boolean).join(', '));
+}
+async function removeTrack(t){
+  if (!confirm(`„${t.title}“ aus dem Hub entfernen? Die Originaldatei bleibt erhalten.`)) return;
+  try { await tx('readwrite', (m, b) => { m.delete(t.id); b.delete(t.id); }); }
+  catch { if (!session.has(t.id)) return toast('Entfernen hat nicht geklappt.'); }
+  if (currentId === t.id) stop();
+  session.delete(t.id); tracks = tracks.filter(x => x.id !== t.id);
+  renderTracks(); renderFavs(); prefetch(); usage();
+}
+function toggleLocalFav(t){
+  const i = state.favorites.findIndex(f => f.source === 'local' && f.localId === t.id);
+  if (i >= 0) state.favorites.splice(i, 1);
+  else state.favorites.unshift({id:uid(), source:'local', localId:t.id, title:t.title, artist:t.artist});
+  save(); renderTracks(); renderFavs();
+}
+
+/* ---------- Wiedergabe ---------- */
+const audio = $('audio'), ms = navigator.mediaSession;
+const urls = new Map(); // id -> {p: Promise, url}
+function ensureUrl(id){
+  let e = urls.get(id);
+  if (!e){
+    e = {};
+    e.p = (session.has(id) ? Promise.resolve(session.get(id)) : tx('readonly', (m, b) => b.get(id)))
+      .then(b => { if (!b) throw Error('missing'); return e.url = URL.createObjectURL(b); });
+    e.p.catch(() => urls.delete(id));
+    urls.set(id, e);
+  }
+  return e.p;
+}
+// Nachbartitel vorab laden: Im Hintergrund muss der Wechsel ohne Wartezeit passieren, sonst hält iOS die Seite an.
+function prefetch(){
+  const i = tracks.findIndex(t => t.id === currentId);
+  if (i < 0) return;
+  const n = tracks.length, keep = new Set([i, (i + 1) % n, (i - 1 + n) % n].map(x => tracks[x].id));
+  for (const id of keep) ensureUrl(id).catch(() => {});
+  for (const [id, e] of urls) if (!keep.has(id)){ e.p.then(URL.revokeObjectURL, () => {}); urls.delete(id); }
+}
+let request = 0;
+function playTrack(id){
+  const t = tracks.find(x => x.id === id);
+  if (!t) return toast('Die Datei fehlt. Füge sie unter „Lokal“ erneut hinzu.');
+  const mine = ++request, ready = urls.get(id)?.url;
+  const go = url => { if (mine !== request) return; audio.src = url; setCurrent(t); play(); prefetch(); };
+  if (ready) go(ready); else ensureUrl(id).then(go, () => toast('Die Datei lässt sich nicht laden. Füge sie erneut hinzu.'));
+}
+function play(){
+  if (!currentId) return tracks.length ? playTrack(tracks[0].id) : $('files').click();
+  audio.play().catch(e => { if (e.name === 'NotAllowedError') toast('Tippe noch einmal auf Play.'); });
+}
+const toggle = () => audio.paused ? play() : audio.pause();
+function step(dir, auto){
+  if (!tracks.length) return;
+  if (dir < 0 && audio.currentTime > 3){ audio.currentTime = 0; return; }
+  const i = tracks.findIndex(t => t.id === currentId), n = i + dir;
+  if (auto && n >= tracks.length && !state.settings.repeat) return;
+  playTrack(tracks[(n + tracks.length) % tracks.length].id);
+}
+function stop(){
+  request++; audio.pause(); audio.removeAttribute('src'); audio.load(); currentId = null;
+  if (ms){ ms.metadata = null; ms.playbackState = 'none'; }
+  $('p-title').textContent = 'Kein Titel gewählt'; $('p-artist').textContent = 'Tippe oben auf „Dateien“';
+  $('p-art').replaceChildren(icon('note')); progress(); mini();
+}
+const artwork = t => t.cover ? h('img', {src:t.cover, alt:''}) : icon('note');
+function setCurrent(t){
+  currentId = t.id;
+  for (const p of ['p', 'm']){
+    $(p + '-title').textContent = t.title;
+    $(p + '-artist').textContent = [t.artist, p === 'p' && t.album].filter(Boolean).join(' · ') || 'Lokale Datei';
+    $(p + '-art').replaceChildren(artwork(t));
+  }
+  if (ms && window.MediaMetadata) ms.metadata = new MediaMetadata({title:t.title, artist:t.artist || 'Unbekannter Künstler', album:t.album || 'Mobile Music Hub',
+    artwork:[t.cover ? {src:t.cover, sizes:'512x512', type:'image/jpeg'} : {src:document.querySelector('link[rel=apple-touch-icon]').href, sizes:'180x180', type:'image/png'}]});
+  renderTracks(); mini();
+}
+function position(){
+  if (ms?.setPositionState && isFinite(audio.duration) && audio.duration > 0)
+    try { ms.setPositionState({duration:audio.duration, playbackRate:audio.playbackRate || 1, position:Math.min(audio.currentTime, audio.duration)}); } catch {}
+}
+function setHandlers(){
+  if (!ms) return;
+  const on = {
+    play, pause:() => audio.pause(), previoustrack:() => step(-1), nexttrack:() => step(1),
+    seekto:d => { if (d.seekTime == null) return; if (d.fastSeek && audio.fastSeek) audio.fastSeek(d.seekTime); else audio.currentTime = d.seekTime; position(); },
+    // Bewusst leer: Sind diese gesetzt, zeigt iOS ±10-Sekunden-Tasten statt Vor/Zurück.
+    seekbackward:null, seekforward:null,
+  };
+  for (const [k, f] of Object.entries(on)) try { ms.setActionHandler(k, f); } catch {}
+}
+setHandlers();
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} // spielt auch bei Stummschaltung
+
+let dragging = false;
+const seek = $('seek');
+const fill = r => r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+function progress(){
+  const d = audio.duration, ok = isFinite(d) && d > 0;
+  seek.disabled = !ok; $('dur').textContent = fmt(d);
+  if (!dragging){ seek.value = ok ? audio.currentTime / d * 1000 : 0; $('cur').textContent = fmt(audio.currentTime); }
+  seek.setAttribute('aria-valuetext', `${$('cur').textContent} von ${$('dur').textContent}`); fill(seek);
+}
+seek.addEventListener('input', () => { dragging = true; $('cur').textContent = fmt(seek.value / 1000 * audio.duration); fill(seek); });
+seek.addEventListener('change', () => { dragging = false; if (isFinite(audio.duration)) audio.currentTime = seek.value / 1000 * audio.duration; progress(); });
+function playState(){
+  const on = !audio.paused;
+  for (const id of ['b-play', 'm-play']){ $(id).replaceChildren(icon(on ? 'pause' : 'play')); $(id).setAttribute('aria-label', on ? 'Pause' : 'Abspielen'); }
+  if (ms && currentId) ms.playbackState = on ? 'playing' : 'paused';
+}
+audio.addEventListener('play', () => { closeSheet(); playState(); });
+audio.addEventListener('pause', () => { playState(); position(); });
+audio.addEventListener('playing', () => { setHandlers(); position(); });
+for (const e of ['loadedmetadata', 'durationchange', 'seeked']) audio.addEventListener(e, () => { progress(); position(); });
+audio.addEventListener('timeupdate', progress);
+audio.addEventListener('ended', () => { if (state.settings.autoNext) step(1, true); });
+audio.addEventListener('error', () => { if (audio.getAttribute('src')){ playState(); toast('Safari kann diese Datei nicht abspielen. Sie ist beschädigt oder das Format wird nicht unterstützt.'); } });
+
+// iOS ignoriert audio.volume. Eine Umgehung per Web Audio würde die Hintergrund-Wiedergabe gefährden.
+(function volume(){
+  const v = $('vol'); audio.volume = state.settings.volume; v.value = state.settings.volume * 100; fill(v);
+  v.addEventListener('input', () => { audio.volume = v.value / 100; fill(v); });
+  v.addEventListener('change', () => { state.settings.volume = v.value / 100; save(); });
+  const probe = new Audio(); try { probe.volume = .5; } catch {}
+  setTimeout(() => { const fixed = probe.volume !== .5; $('volrow').hidden = fixed; $('volnote').hidden = !fixed; }, 50);
+})();
+
+/* ---------- Listen darstellen ---------- */
+function renderTracks(){
+  const liked = new Set(state.favorites.map(f => f.localId));
+  $('tracks').replaceChildren(...tracks.length ? tracks.map(t => {
+    const on = liked.has(t.id);
+    return h('li', {class:t.id === currentId ? 'cur' : null},
+      h('button', {class:'row-main', 'aria-current':t.id === currentId ? 'true' : null, onpointerdown:() => ensureUrl(t.id).catch(() => {}), onclick:() => t.id === currentId ? toggle() : playTrack(t.id)},
+        h('span', {class:'art'}, artwork(t)), h('span', {class:'txt'}, h('span', {class:'t'}, t.title), h('span', {class:'s'}, [t.artist, t.album].filter(Boolean).join(' · ') || 'Lokale Datei'))),
+      h('button', {class:'ib' + (on ? ' on' : ''), 'aria-pressed':String(on), 'aria-label':`Favorit: ${t.title}`, onclick:() => toggleLocalFav(t)}, icon(on ? 'star' : 'staro')),
+      h('button', {class:'ib', 'aria-label':`${t.title} entfernen`, onclick:() => removeTrack(t)}, icon('trash')));
+  }) : [h('li', {class:'empty'}, h('div', {style:'width:100%'}, h('strong', {}, 'Noch keine Titel'), 'Tippe oben auf „Dateien“ und wähle MP3, M4A, WAV, FLAC oder OGG aus.'))]);
+}
+let filter = 'all';
+function renderFavs(){
+  $('pills').replaceChildren(...['all', 'spotify', 'soundcloud', 'youtube', 'local'].map(k =>
+    h('button', {class:'pill', 'data-f':k, 'aria-pressed':String(filter === k), onclick:() => { filter = k; const x = $('pills').scrollLeft; renderFavs(); $('pills').scrollLeft = x; $('pills').querySelector(`[data-f=${k}]`).focus({preventScroll:true}); }}, k === 'all' ? 'Alle' : NAMES[k])));
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = state.favorites.filter(f => (filter === 'all' || f.source === filter) &&
+    words.every(w => `${f.title} ${f.artist} ${NAMES[f.source]}`.toLowerCase().includes(w)));
+  $('favs').replaceChildren(...list.length ? list.map(favCard) : [h('li', {class:'empty'},
+    h('strong', {}, state.favorites.length ? 'Nichts gefunden' : 'Noch keine Favoriten'),
+    state.favorites.length ? 'Ändere die Suche oder den Filter.' : 'Speichere unter „Hinzufügen“ deinen ersten Link.')]);
+}
+function favCard(f){
+  const local = f.source === 'local', l = local ? null : linkOf(f), missing = local && !tracks.some(t => t.id === f.localId);
+  return h('li', {class:'fav'},
+    h('div', {class:'top'}, h('span', {class:'art', 'data-s':f.source}, icon(local ? 'note' : f.source)),
+      h('div', {class:'txt'}, h('span', {class:'t'}, f.title), h('span', {class:'s'}, [f.artist, local ? 'Lokal' : `${NAMES[f.source]} ${l.kind}`].filter(Boolean).join(' · '))),
+      h('button', {class:'ib', 'aria-label':`Optionen für ${f.title}`, onclick:() => favMenu(f)}, icon('more'))),
+    h('div', {class:'acts'}, local
+      ? h('button', {class:'btn', onclick:() => missing ? showTab('local') : playTrack(f.localId)}, missing ? 'Datei erneut hinzufügen' : 'Abspielen')
+      : [l.embed && h('button', {class:'btn', onclick:() => openEmbed(f, l)}, 'Im Hub abspielen'), appLink(l)]));
+}
+
+/* ---------- „In App öffnen“ mit Fallback ---------- */
+function appLink(l, cls = 'btn pri'){
+  if (!l.deep || !state.settings.deepLinks) // Universal Link: iOS öffnet die App, sonst die Webseite
+    return h('a', {class:cls, href:l.web, target:'_blank', rel:'noopener', onclick:() => setTimeout(closeSheet)}, 'In App öffnen');
+  return h('a', {class:cls, href:l.deep, onclick:() => {
+    setTimeout(closeSheet);
+    // Bleibt die Seite sichtbar, wurde keine App geöffnet: https-Link anbieten.
+    const timer = setTimeout(() => { document.removeEventListener('visibilitychange', left); toast('App nicht geöffnet?', {label:'Im Web öffnen', href:l.web}, 9000); }, 1800);
+    const left = () => { if (document.hidden){ clearTimeout(timer); document.removeEventListener('visibilitychange', left); } };
+    document.addEventListener('visibilitychange', left);
+  }}, 'In App öffnen');
+}
+
+/* ---------- Sheets ---------- */
+const sheet = $('sheet');
+function openSheet(title, sub, ...body){
+  sheet.replaceChildren(h('div', {class:'sheet-head'}, h('div', {class:'txt'}, h('span', {class:'t', id:'sheet-title'}, title), sub && h('span', {class:'s'}, sub)),
+    h('button', {class:'ib', 'aria-label':'Schließen', onclick:closeSheet}, icon('close'))), ...body);
+  if (!sheet.open) sheet.showModal();
+}
+function closeSheet(){ if (sheet.open) sheet.close(); }
+sheet.addEventListener('close', () => { if (!sheet.open) sheet.replaceChildren(); }); // beendet auch das iFrame
+sheet.addEventListener('click', e => { if (e.target === sheet && e.clientY < sheet.getBoundingClientRect().top) closeSheet(); });
+const EXTRA = {spotify:' Ohne Spotify-Anmeldung ist hier oft nur eine Vorschau zu hören.', youtube:' In der YouTube-App braucht Hintergrund-Audio meist YouTube Premium.', soundcloud:''};
+function openEmbed(f, l){
+  audio.pause();
+  openSheet(f.title, [f.artist, NAMES[f.source]].filter(Boolean).join(' · '),
+    h('div', {class:'frame', style:l.height ? `height:${l.height}px` : 'aspect-ratio:16/9'},
+      h('iframe', {src:l.embed, title:`${NAMES[f.source]}-Player: ${f.title}`, allow:'autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write', allowfullscreen:true, referrerpolicy:'strict-origin-when-cross-origin'})),
+    h('p', {class:'note'}, 'iOS startet eingebettete Player erst, wenn du selbst auf Play tippst. Für dauerhaftes Hintergrund-Audio nutze „In App öffnen“.' + EXTRA[f.source]),
+    appLink(l, 'btn pri wide'));
+}
+function favMenu(f){
+  const local = f.source === 'local';
+  openSheet(f.title, f.artist, h('div', {class:'menu'},
+    !local && h('button', {class:'btn wide', onclick:() => { closeSheet(); startEdit(f); }}, 'Bearbeiten'),
+    !local && h('button', {class:'btn wide', onclick:async () => { let ok = true; try { await navigator.clipboard.writeText(f.url); } catch { ok = false; } closeSheet(); toast(ok ? 'Link kopiert' : 'Kopieren wurde nicht erlaubt.'); }}, 'Link kopieren'),
+    h('button', {class:'btn wide bad', onclick:() => {
+      closeSheet(); const i = state.favorites.indexOf(f); state.favorites.splice(i, 1); save(); renderFavs(); renderTracks();
+      toast('Favorit entfernt', {label:'Rückgängig', run:() => { state.favorites.splice(i, 0, f); save(); renderFavs(); renderTracks(); }});
+    }}, 'Aus Favoriten entfernen')));
+}
+
+/* ---------- Formular ---------- */
+let editing = null;
+const radio = () => document.querySelector('input[name=src]:checked').value;
+function setStatus(cls, ...c){ $('f-status').className = 'status ' + cls; $('f-status').replaceChildren(...c); }
+function check(fromUrl){
+  const raw = $('f-url').value.trim();
+  if (!raw){ setStatus(''); return null; }
+  const l = parseLink(raw);
+  if (!l){ setStatus('err', 'Kein gültiger Link zu einem Titel oder einer Playlist von Spotify, SoundCloud oder YouTube.'); return null; }
+  if (fromUrl) document.querySelector(`input[name=src][value=${l.source}]`).checked = true;
+  if (radio() !== l.source){ setStatus('err', `Dieser Link gehört zu ${NAMES[l.source]}. Wähle die passende Quelle.`); return null; }
+  setStatus('ok', h('b', {}, `${NAMES[l.source]} ${l.kind} erkannt`), h('br'),
+    l.short ? (l.source === 'soundcloud' ? 'Der Player wird beim Speichern ermittelt.' : 'Kurzlinks lassen sich nur in der App öffnen. Für den Player im Hub nutze den langen Link.')
+      : `App-Link: ${l.deep || l.web}`);
+  return l;
+}
+$('f-url').addEventListener('input', () => check(true));
+document.querySelectorAll('input[name=src]').forEach(r => r.addEventListener('change', () => check(false)));
+$('f-title').addEventListener('input', () => $('f-terr').textContent = '');
+$('paste').addEventListener('click', async () => {
+  try { $('f-url').value = (await navigator.clipboard.readText()).trim(); check(true); } catch { $('f-url').focus(); toast('Halte das Feld gedrückt und wähle „Einsetzen“.'); }
+});
+function resetForm(){
+  editing = null; $('form').reset(); setStatus(''); $('f-terr').textContent = '';
+  $('h-add').textContent = 'Hinzufügen'; $('f-save').textContent = 'Zu Favoriten hinzufügen'; $('f-cancel').hidden = true;
+}
+function startEdit(f){
+  resetForm(); editing = f.id; $('f-url').value = f.url; $('f-title').value = f.title; $('f-artist').value = f.artist; check(true);
+  $('h-add').textContent = 'Bearbeiten'; $('f-save').textContent = 'Änderungen speichern'; $('f-cancel').hidden = false; showTab('add');
+}
+$('f-cancel').addEventListener('click', () => { resetForm(); showTab('favs'); });
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if ($('f-save').disabled) return;
+  const l = check(false), title = $('f-title').value.trim(), artist = $('f-artist').value.trim(), id = editing;
+  if (!$('f-url').value.trim()) setStatus('err', 'Füge einen Link ein.');
+  if (!title) $('f-terr').textContent = 'Gib einen Titel ein.';
+  if (!l) return $('f-url').focus();
+  if (!title) return $('f-title').focus();
+  if (state.favorites.some(f => f.url === l.web && f.id !== id)){ setStatus('err', 'Dieser Link ist schon in deinen Favoriten.'); return; }
+  const f = {id:id || uid(), title, artist, source:l.source, url:l.web};
+  let hint = '';
+  if (l.short && l.source === 'soundcloud'){
+    $('f-save').disabled = true; f.sc = await resolveSoundCloud(l.web); $('f-save').disabled = false;
+    if (!f.sc){ delete f.sc; hint = ' Der Kurzlink geht nur in der App. Für den Player im Hub nutze den langen Link.'; }
+  }
+  const i = state.favorites.findIndex(x => x.id === id);
+  if (i >= 0) state.favorites[i] = f; else state.favorites.unshift(f);
+  const ok = save();
+  resetForm(); filter = 'all'; $('q').value = ''; renderFavs(); document.activeElement.blur(); showTab('favs');
+  if (ok) toast((i >= 0 ? 'Änderungen gespeichert.' : 'Zu Favoriten hinzugefügt.') + hint, null, hint ? 7000 : 3000);
+});
+
+/* ---------- Einstellungen und Backup ---------- */
+function renderSettings(){ document.querySelectorAll('[data-set]').forEach(i => i.checked = state.settings[i.dataset.set]); }
+document.querySelectorAll('[data-set]').forEach(i => i.addEventListener('change', () => { state.settings[i.dataset.set] = i.checked; save(); renderFavs(); }));
+$('export').addEventListener('click', async () => {
+  const name = `music-hub-backup-${new Date().toLocaleDateString('sv')}.json`;
+  const file = new File([JSON.stringify({app:'mobile-music-hub', version:1, exportedAt:new Date().toISOString(), ...state}, null, 2)], name, {type:'application/json'});
+  // Auf dem iPhone öffnet sich das Teilen-Menü („In Dateien sichern“), sonst startet ein Download.
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files:[file]}))
+    try { await navigator.share({files:[file]}); return; } catch (e) { if (e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(file), a = h('a', {href:url, download:name}); document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000); toast('Backup erstellt');
+});
+$('import').addEventListener('click', () => $('importfile').click());
+$('importfile').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text()); if (!d || !Array.isArray(d.favorites)) throw 0;
+    const seen = new Set(state.favorites.map(favKey)), ids = new Set(state.favorites.map(f => f.id)); let added = 0, bad = 0;
+    for (const x of d.favorites){ const f = cleanFav(x); if (!f){ bad++; continue; } if (seen.has(favKey(f))) continue;
+      if (ids.has(f.id)) f.id = uid(); seen.add(favKey(f)); ids.add(f.id); state.favorites.push(f); added++; }
+    if (d.settings){ state.settings = cleanSettings(d.settings); audio.volume = state.settings.volume; $('vol').value = state.settings.volume * 100; fill($('vol')); }
+    const ok = save(); renderSettings(); renderFavs(); renderTracks();
+    if (ok) toast(`${added} ${added === 1 ? 'Favorit' : 'Favoriten'} importiert` + (bad ? `, ${bad} ungültig` : ''));
+  } catch { toast('Das ist kein gültiges Music-Hub-Backup.'); }
+  e.target.value = '';
+});
+$('reset').addEventListener('click', () => {
+  const s = SAMPLES.map(cleanFav), keys = new Set(s.map(favKey)), ids = new Set(s.map(f => f.id));
+  state.favorites = [...state.favorites.filter(f => !ids.has(f.id) && !keys.has(favKey(f))), ...s];
+  if (save()) toast('Beispieldaten wiederhergestellt'); renderFavs();
+});
+async function usage(){
+  let mb = ''; try { const u = (await navigator.storage.estimate()).usage; mb = `, ${(u / 1048576).toLocaleString('de', {maximumFractionDigits:1})} MB belegt`; } catch {}
+  $('usage').textContent = `${tracks.length} lokale Titel${mb}. Alles bleibt auf diesem Gerät.`;
+}
+
+/* ---------- Navigation und Start ---------- */
+let tab = 'local'; const scrolls = {};
+function mini(){ const on = !!currentId && tab !== 'local'; $('mini').hidden = !on; document.body.classList.toggle('has-mini', on); }
+function showTab(t){
+  scrolls[tab] = scrollY; tab = t; $('toast').hidden = true;
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 'tab-' + t;
+  for (const b of document.querySelectorAll('nav button')) b.dataset.tab === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  scrollTo(0, scrolls[t] || 0); mini(); if (t === 'settings') usage();
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+$('pick').addEventListener('click', () => $('files').click());
+$('files').addEventListener('change', async e => { await addFiles(e.target.files); e.target.value = ''; });
+$('b-play').addEventListener('click', toggle); $('m-play').addEventListener('click', toggle);
+$('b-next').addEventListener('click', () => step(1)); $('m-next').addEventListener('click', () => step(1));
+$('b-prev').addEventListener('click', () => step(-1)); $('m-open').addEventListener('click', () => showTab('local'));
+$('q').addEventListener('input', renderFavs);
+
+$('p-art').append(icon('note')); renderTracks(); renderFavs(); renderSettings(); progress(); showTab('local');
+tx('readonly', m => m.getAll()).then(r => {
+  const have = new Set(tracks.map(t => t.id));
+  tracks = [...r.filter(t => !have.has(t.id)).sort((a, b) => a.added - b.added), ...tracks];
+  renderTracks(); renderFavs(); usage();
+}).catch(() => {});
+</script>
+</body>
+</html>
